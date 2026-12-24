@@ -1,0 +1,769 @@
+html
+<html class="scroll-smooth" dir="ltr" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ruoby — Official Artist Website</title>
+<meta content="Official website of ruoby (ruobykred), born Meysam — Iranian artist, singer, songwriter, and producer blending R&amp;B, shoegaze, and rap." name="description"/>
+ Tailwind CSS 
+<script src="https://cdn.tailwindcss.com"></script>
+ Fonts: Inter, Space Grotesk (EN) &amp; Vazirmatn (FA) 
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Vazirmatn:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#08080a',
+            charcoal: '#111114',
+            glass: 'rgba(255, 255, 255, 0.08)',
+            zincMuted: '#a1a1aa',
+            crisp: '#f4f4f5',
+          },
+          fontFamily: {
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            fa: ['Vazirmatn', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+<style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #08080a;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    html[lang="fa"] body {
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    html[lang="fa"] .font-display {
+      font-family: 'Vazirmatn', sans-serif;
+      letter-spacing: 0;
+    }
+
+    /* Subtle hazy ambient radial fog */
+    .ambient-fog {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(60% 45% at 50% 0%, rgba(255, 255, 255, 0.065) 0%, transparent 70%),
+        radial-gradient(45% 40% at 85% 35%, rgba(161, 161, 170, 0.05) 0%, transparent 70%),
+        radial-gradient(40% 35% at 15% 75%, rgba(255, 255, 255, 0.035) 0%, transparent 70%);
+    }
+
+    /* Subtle film grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.025;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Glass surface */
+    .glass-card {
+      background: rgba(17, 17, 20, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Platform card dynamic hover glow */
+    .platform-card {
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background-color 0.35s ease;
+    }
+    .platform-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-border, rgba(255, 255, 255, 0.25));
+      box-shadow: 0 18px 40px -18px var(--accent-glow, rgba(255, 255, 255, 0.18));
+      background-color: rgba(24, 24, 29, 0.9);
+    }
+    .platform-card:hover .platform-icon {
+      color: var(--accent-color, #ffffff);
+      transform: scale(1.08);
+    }
+    .platform-icon {
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    /* Gallery atmospheric treatment */
+    .gallery-img {
+      filter: grayscale(100%) contrast(1.06) brightness(0.92);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+    }
+    .gallery-item:hover .gallery-img {
+      transform: scale(1.05);
+      filter: grayscale(20%) contrast(1.04) brightness(1);
+    }
+
+    /* IntersectionObserver reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Lightbox transitions */
+    #lightbox {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    #lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    #lightbox:not(.open) {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-crisp antialiased selection:bg-white/20 selection:text-white">
+ Atmospheric background layers 
+<div class="ambient-fog"></div>
+<div class="grain-overlay"></div>
+ =========================================================
+       1. MINIMAL STICKY NAVBAR
+       ========================================================= 
+<header class="fixed top-0 inset-x-0 z-40 transition-colors duration-300 bg-obsidian/70 backdrop-blur-xl border-b border-white/[0.08]">
+<nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+ Start: Wordmark 
+<a class="font-display text-lg sm:text-xl font-semibold tracking-tight text-crisp hover:text-white transition-colors" href="#home">
+        ruoby
+      </a>
+ Center: Navigation Links (Desktop) 
+<ul class="hidden md:flex items-center gap-8 text-sm text-zincMuted">
+<li><a class="hover:text-crisp transition-colors" data-i18n="nav_home" href="#home">Home</a></li>
+<li><a class="hover:text-crisp transition-colors" data-i18n="nav_about" href="#about">About</a></li>
+<li><a class="hover:text-crisp transition-colors" data-i18n="nav_gallery" href="#gallery">Gallery</a></li>
+<li><a class="hover:text-crisp transition-colors" data-i18n="nav_platforms" href="#platforms">Platforms</a></li>
+</ul>
+ End: Language Toggle &amp; Mobile Menu Button 
+<div class="flex items-center gap-3">
+<button aria-label="Toggle language between English and Persian" class="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] hover:bg-white/[0.1] px-3 py-1.5 text-xs font-medium tracking-wide transition-all" id="langToggle" type="button">
+<span class="text-crisp font-semibold" id="langEnLabel">EN</span>
+<span class="text-white/25">/</span>
+<span class="text-zincMuted" id="langFaLabel">FA</span>
+</button>
+<button aria-label="Open navigation menu" class="md:hidden p-2 rounded-lg border border-white/10 bg-white/[0.03] text-zincMuted hover:text-crisp" id="mobileMenuBtn" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</nav>
+ Mobile Dropdown Navigation 
+<div class="hidden md:hidden border-t border-white/[0.08] bg-obsidian/95 backdrop-blur-xl px-5 py-4" id="mobileMenu">
+<ul class="flex flex-col gap-3 text-sm text-zincMuted">
+<li><a class="block py-1.5 hover:text-crisp" data-i18n="nav_home" href="#home">Home</a></li>
+<li><a class="block py-1.5 hover:text-crisp" data-i18n="nav_about" href="#about">About</a></li>
+<li><a class="block py-1.5 hover:text-crisp" data-i18n="nav_gallery" href="#gallery">Gallery</a></li>
+<li><a class="block py-1.5 hover:text-crisp" data-i18n="nav_platforms" href="#platforms">Platforms</a></li>
+</ul>
+</div>
+</header>
+<main class="relative z-10">
+ =========================================================
+         2. HERO SECTION
+         ========================================================= 
+<section class="relative min-h-screen w-full flex items-center justify-center pt-16 overflow-hidden" id="home">
+ Main Hero Portrait (IMG_5493.jpeg — close-up with hand and rings) 
+<div class="absolute inset-0 z-0">
+<img alt="ruoby black-and-white main portrait" class="w-full h-full object-cover object-center grayscale contrast-110 brightness-[0.42] scale-[1.02]" data-photo-slot="IMG_5493.jpeg" id="heroImg" src="assets/hero-main.jpg"/>
+ Dark vignette &amp; bottom fade into obsidian 
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/60"></div>
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,#08080a_95%)]"></div>
+</div>
+ Hero Content 
+<div class="relative z-10 max-w-4xl mx-auto px-6 text-center py-20 reveal is-visible">
+<p class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-zincMuted mb-6">
+<span class="w-1.5 h-1.5 rounded-full bg-crisp/80 animate-pulse"></span>
+<span data-i18n="hero_badge">Official Artist Site</span>
+</p>
+<h1 class="font-display text-6xl sm:text-8xl md:text-9xl font-bold tracking-tight text-crisp leading-none">
+          ruoby
+        </h1>
+<p class="mt-3 text-sm sm:text-base uppercase tracking-[0.32em] text-zincMuted font-light">
+          ruobykred
+        </p>
+<p class="mt-6 text-sm sm:text-base text-crisp/85 tracking-wide" data-i18n="hero_genres">
+          R&amp;B • Shoegaze • Rap
+        </p>
+<h1 class="font-display text-6xl sm:text-8xl md:text-9xl font-bold tracking-tight text-crisp leading-none">
+          ruoby
+        </h1>
+<p class="mt-3 text-sm sm:text-base uppercase tracking-[0.32em] text-zincMuted font-light">
+          ruobykred
+        </p>
+<p class="mt-6 text-sm sm:text-base text-crisp/85 tracking-wide" data-i18n="hero_genres">
+          R&amp;B · Shoegaze · Rap
+        </p>
+ Primary CTAs 
+<div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+<a class="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-crisp text-obsidian hover:bg-white px-8 py-3.5 text-sm font-semibold transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.16)]" href="#platforms">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M8 5.14v14l11-7-11-7z"></path>
+</svg>
+<span data-i18n="cta_listen">Listen Now</span>
+</a>
+<a class="w-full sm:w-auto inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] backdrop-blur-md text-crisp px-8 py-3.5 text-sm font-medium transition-all duration-300" data-i18n="cta_about" href="#about">
+            About
+          </a>
+</div>
+</div>
+ Subtle scroll indicator 
+<a aria-label="Scroll to About" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-zincMuted/60 hover:text-crisp transition-colors animate-bounce" href="#about">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24">
+<path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</section>
+ =========================================================
+         3. ABOUT SECTION
+         ========================================================= 
+<section class="py-24 sm:py-32 px-5 sm:px-8" id="about">
+<div class="max-w-6xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center reveal">
+ Side Portrait (IMG_4373(2).jpeg) 
+<div class="lg:col-span-5">
+<div class="relative rounded-2xl overflow-hidden border border-white/10 bg-charcoal aspect-[3/4] group">
+<img alt="ruoby side profile portrait looking down" class="w-full h-full object-cover grayscale contrast-105 group-hover:grayscale-0 transition-all duration-700" data-photo-slot="IMG_4373(2).jpeg" id="aboutImg" src="assets/about-profile.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"></div>
+<div class="absolute bottom-4 inset-x-4 flex items-center justify-between text-xs text-crisp/80">
+<span class="uppercase tracking-[0.2em]">Meysam</span>
+<span class="px-2.5 py-1 rounded-full bg-obsidian/70 border border-white/10 backdrop-blur-md">IMG_4373(2).jpeg</span>
+</div>
+</div>
+</div>
+ Bio Text 
+<div class="lg:col-span-7 space-y-6">
+<p class="text-xs uppercase tracking-[0.25em] text-zincMuted" data-i18n="about_eyebrow">About the Artist</p>
+<h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-crisp" data-i18n="about_title">
+              Raw emotion, hazy sound.
+            </h2>
+<p class="text-base sm:text-lg leading-relaxed text-zincMuted max-w-2xl" data-i18n="about_bio">
+              ruoby (also known as ruobykred), born Meysam, is an Iranian artist, singer, songwriter, and producer who creates music in the genres of R&amp;B, shoegaze, and rap. Proudly from Iran, he blends raw, emotional lyrics with hazy, modern sounds to express his unique style and leave a lasting impact on his listeners.
+            </p>
+ Stat / Meta Pills 
+<div class="pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="glass-card rounded-2xl p-4">
+<p class="text-[11px] uppercase tracking-[0.2em] text-zincMuted mb-1" data-i18n="meta_origin_label">Origin</p>
+<p class="text-sm font-medium text-crisp" data-i18n="meta_origin_val">Iran</p>
+</div>
+<div class="glass-card rounded-2xl p-4">
+<p class="text-[11px] uppercase tracking-[0.2em] text-zincMuted mb-1" data-i18n="meta_roles_label">Roles</p>
+<p class="text-sm font-medium text-crisp" data-i18n="meta_roles_val">Singer · Songwriter · Producer</p>
+</div>
+<div class="glass-card rounded-2xl p-4">
+<p class="text-[11px] uppercase tracking-[0.2em] text-zincMuted mb-1" data-i18n="meta_genres_label">Genres</p>
+<p class="text-sm font-medium text-crisp" data-i18n="meta_genres_val">R&amp;B · Shoegaze · Rap</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+ =========================================================
+         4. VISUALS / GALLERY SECTION (4 Selected Photos Only)
+         ========================================================= 
+<section class="py-24 sm:py-32 px-5 sm:px-8 border-t border-white/[0.06]" id="gallery">
+<div class="max-w-6xl mx-auto">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+<div>
+<p class="text-xs uppercase tracking-[0.25em] text-zincMuted mb-2" data-i18n="gallery_eyebrow">Visuals</p>
+<h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-crisp" data-i18n="gallery_title">
+              Selected Portraits
+            </h2>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<p class="text-sm text-zincMuted" data-i18n="gallery_hint">
+              Click any frame to inspect in full resolution.
+            </p>
+ Built-in client-side local photo picker 
+<button class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white/[0.12] px-4 py-2 text-xs font-medium text-crisp transition-colors" id="openPhotoPickerBtn" type="button">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5-5m0 0l5 5m-5-5v12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span data-i18n="btn_upload_local">Upload / Preview Local Photos</span>
+</button>
+</div>
+</div>
+ Editorial 4-Photo Grid 
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+ Photo 1: Hero Close-up with Rings 
+<button class="gallery-item relative overflow-hidden rounded-2xl border border-white/10 bg-charcoal aspect-[3/4] text-start focus:outline-none focus:ring-2 focus:ring-white/30" data-caption="Main Portrait — Hero" data-src="assets/hero-main.jpg" type="button">
+<img alt="ruoby main black-and-white portrait with rings" class="gallery-img w-full h-full object-cover" data-photo-slot="IMG_5493.jpeg" src="assets/hero-main.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-80"></div>
+<span class="absolute bottom-4 start-4 text-xs tracking-widest uppercase text-crisp/90">01 / MAIN PORTRAIT</span>
+</button>
+ Photo 2: Side Profile Looking Down 
+<button class="gallery-item relative overflow-hidden rounded-2xl border border-white/10 bg-charcoal aspect-[3/4] text-start focus:outline-none focus:ring-2 focus:ring-white/30" data-caption="Side Profile" data-src="assets/about-profile.jpg" type="button">
+<img alt="ruoby side profile portrait looking down" class="gallery-img w-full h-full object-cover" data-photo-slot="IMG_4373(2).jpeg" src="assets/about-profile.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-80"></div>
+<span class="absolute bottom-4 start-4 text-xs tracking-widest uppercase text-crisp/90">02 / SIDE PROFILE</span>
+</button>
+ Photo 3: Wide-Angle Dark Room 
+<button class="gallery-item relative overflow-hidden rounded-2xl border border-white/10 bg-charcoal aspect-[3/4] text-start focus:outline-none focus:ring-2 focus:ring-white/30" data-caption="Seated Portrait" data-src="assets/gallery-01.jpg" type="button">
+<img alt="ruoby seated monochrome portrait" class="gallery-img w-full h-full object-cover" data-photo-slot="IMG_0042(1).jpeg" src="assets/gallery-01.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-80"></div>
+<span class="absolute bottom-4 start-4 text-xs tracking-widest uppercase text-crisp/90">03 / SEATED FRAME</span>
+</button>
+ Photo 4: Watch, Cap &amp; Hand 
+<button class="gallery-item relative overflow-hidden rounded-2xl border border-white/10 bg-charcoal aspect-[3/4] text-start focus:outline-none focus:ring-2 focus:ring-white/30" data-caption="Editorial Portrait" data-src="assets/gallery-02.jpg" type="button">
+<img alt="ruoby black-and-white portrait leaning forward" class="gallery-img w-full h-full object-cover" data-photo-slot="IMG_5720(1).jpeg" src="assets/gallery-02.jpg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent opacity-80"></div>
+<span class="absolute bottom-4 start-4 text-xs tracking-widest uppercase text-crisp/90">04 / EDITORIAL FRAME</span>
+</button>
+</div>
+</div>
+</section>
+ =========================================================
+         5. OFFICIAL PLATFORMS / LINKS SECTION
+         ========================================================= 
+<section class="py-24 sm:py-32 px-5 sm:px-8 border-t border-white/[0.06]" id="platforms">
+<div class="max-w-6xl mx-auto">
+<div class="text-center max-w-2xl mx-auto mb-14 reveal">
+<p class="text-xs uppercase tracking-[0.25em] text-zincMuted mb-3" data-i18n="platforms_eyebrow">Listen &amp; Follow</p>
+<h2 class="font-display text-3xl sm:text-5xl font-semibold tracking-tight text-crisp" data-i18n="platforms_title">
+            Official Platforms
+          </h2>
+<p class="mt-4 text-sm sm:text-base text-zincMuted" data-i18n="platforms_sub">
+            Stream ruoby’s music and connect directly across every official channel.
+          </p>
+</div>
+ 7 Platform Cards Grid 
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 reveal">
+ Spotify 
+<a class="platform-card glass-card rounded-2xl p-5 flex items-center justify-between gap-4" href="https://open.spotify.com/artist/41yZAPbwQtbfNoEpjSfpL4" rel="noopener noreferrer" style="--accent-color:#1DB954; --accent-border:rgba(29,185,84,0.45); --accent-glow:rgba(29,185,84,0.35);" target="_blank">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="platform-icon w-6 h-6 text-crisp" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-base font-medium text-crisp">Spotify</h3>
+<p class="text-xs text-zincMuted" data-i18n="plat_spotify">Stream Artist Profile</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-zincMuted rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+ Apple Music 
+<a class="platform-card glass-card rounded-2xl p-5 flex items-center justify-between gap-4" href="https://music.apple.com/us/artist/ruoby/6827590862" rel="noopener noreferrer" style="--accent-color:#FA243C; --accent-border:rgba(250,36,60,0.45); --accent-glow:rgba(250,36,60,0.35);" target="_blank">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="platform-icon w-6 h-6 text-crisp" fill="currentColor" viewbox="0 0 24 24">
+<path d="M23.994 6.124a9.23 9.23 0 0 0-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 0 0-1.877-.726 10.496 10.496 0 0 0-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.401-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03c.525 0 1.048-.034 1.57-.1.823-.106 1.597-.35 2.296-.81a5.046 5.046 0 0 0 1.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.042-1.785-.56-1.97-1.462-.155-.76.197-1.564.918-1.922.368-.182.76-.268 1.158-.348.273-.055.548-.103.817-.174.34-.09.524-.316.53-.668.006-.355.002-.71.002-1.065V9.13c0-.327-.116-.443-.44-.38-.252.049-.5.11-.75.164l-4.43.955c-.06.013-.12.025-.18.04-.25.063-.35.197-.35.46v7.152c0 .415-.056.824-.238 1.203-.293.608-.774.985-1.425 1.16-.36.096-.728.148-1.1.163-.952.037-1.784-.568-1.964-1.472-.154-.77.204-1.576.932-1.933.368-.18.76-.263 1.156-.343.274-.056.55-.103.82-.175.34-.09.52-.318.526-.67.005-.214.002-.428.002-.642V8.242c0-.13.005-.26.02-.39.048-.402.27-.656.663-.75.235-.057.472-.106.708-.157l5.32-1.148c.26-.056.52-.114.782-.16.41-.07.723.163.758.575.012.14.015.28.015.42v3.482z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-base font-medium text-crisp">Apple Music</h3>
+<p class="text-xs text-zincMuted" data-i18n="plat_apple">Listen on Apple Music</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-zincMuted rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+ SoundCloud 
+<a class="platform-card glass-card rounded-2xl p-5 flex items-center justify-between gap-4" href="https://on.soundcloud.com/EvSSQD9YMDAZFD4zjU" rel="noopener noreferrer" style="--accent-color:#FF5500; --accent-border:rgba(255,85,0,0.45); --accent-glow:rgba(255,85,0,0.35);" target="_blank">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="platform-icon w-6 h-6 text-crisp" fill="currentColor" viewbox="0 0 24 24">
+<path d="M1.175 12.225c-.051 0-.094.046-.101.1l-.233 2.154.233 2.105c.007.058.05.098.101.098.05 0 .09-.04.099-.098l.255-2.105-.27-2.154c-.009-.06-.052-.1-.084-.1zm-.899.828c-.06 0-.091.037-.104.094L0 14.479l.165 1.308c.014.057.045.094.09.094s.089-.037.099-.094l.19-1.308-.19-1.334c-.01-.057-.045-.092-.078-.092zm1.83-1.229c-.061 0-.12.045-.12.104l-.21 2.563.225 2.458c0 .06.045.105.105.105.061 0 .106-.045.12-.105l.24-2.458-.24-2.563c-.015-.06-.06-.104-.12-.104zm.945-.089c-.075 0-.135.06-.15.135l-.193 2.64.21 2.544c.016.077.075.138.149.138.075 0 .135-.061.15-.138l.21-2.544-.21-2.64c-.015-.075-.075-.135-.166-.135zm1.005-.56c-.09 0-.165.075-.165.165l-.18 3.165.18 2.565c0 .09.075.165.165.165.09 0 .165-.075.165-.165l.195-2.565-.195-3.165c0-.09-.075-.165-.165-.165zm.99-.75c-.105 0-.18.075-.18.18l-.165 3.915.165 2.565c0 .105.075.18.18.18s.18-.075.18-.18l.18-2.565-.18-3.915c0-.105-.075-.18-.18-.18zm1.005-.42c-.12 0-.21.09-.21.21l-.15 4.335.15 2.55c0 .12.09.21.21.21.12 0 .21-.09.21-.21l.165-2.55-.165-4.335c0-.12-.09-.21-.21-.21zm1.005-.315c-.12 0-.225.105-.225.225l-.135 4.65.135 2.535c0 .12.105.225.225.225.12 0 .225-.105.225-.225l.15-2.535-.15-4.65c0-.12-.105-.225-.225-.225zm1.005-.165c-.135 0-.24.105-.24.24l-.12 4.815.12 2.52c0 .135.105.24.24.24.135 0 .24-.105.24-.24l.135-2.52-.135-4.815c0-.135-.105-.24-.24-.24zm1.02-.045c-.15 0-.255.12-.255.255l-.105 4.86.105 2.505c0 .15.12.255.255.255.15 0 .255-.12.255-.255l.12-2.505-.12-4.86c0-.135-.105-.255-.255-.255zm12.075 3.6c-.45 0-.87.12-1.245.33-.255-2.895-2.67-5.16-5.625-5.16-.72 0-1.41.135-2.04.39-.24.09-.3.21-.3.42v9.45c0 .21.165.39.375.405h8.835c1.56 0 2.835-1.275 2.835-2.835 0-1.56-1.275-3-2.835-3z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-base font-medium text-crisp">SoundCloud</h3>
+<p class="text-xs text-zincMuted" data-i18n="plat_soundcloud">Demos &amp; Releases</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-zincMuted rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+ YouTube 
+<a class="platform-card glass-card rounded-2xl p-5 flex items-center justify-between gap-4" href="https://www.youtube.com/@Ruobykred" rel="noopener noreferrer" style="--accent-color:#FF0000; --accent-border:rgba(255,0,0,0.45); --accent-glow:rgba(255,0,0,0.32);" target="_blank">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="platform-icon w-6 h-6 text-crisp" fill="currentColor" viewbox="0 0 24 24">
+<path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-base font-medium text-crisp">YouTube</h3>
+<p class="text-xs text-zincMuted">@Ruobykred</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-zincMuted rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+ Instagram 
+<a class="platform-card glass-card rounded-2xl p-5 flex items-center justify-between gap-4" href="https://www.instagram.com/ruobykred" rel="noopener noreferrer" style="--accent-color:#E4405F; --accent-border:rgba(228,64,95,0.45); --accent-glow:rgba(228,64,95,0.32);" target="_blank">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="platform-icon w-6 h-6 text-crisp" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-base font-medium text-crisp">Instagram</h3>
+<p class="text-xs text-zincMuted">@ruobykred</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-zincMuted rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+ TikTok 
+<a class="platform-card glass-card rounded-2xl p-5 flex items-center justify-between gap-4" href="https://www.tiktok.com/@ruobykred" rel="noopener noreferrer" style="--accent-color:#25F4EE; --accent-border:rgba(37,244,238,0.45); --accent-glow:rgba(37,244,238,0.28);" target="_blank">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="platform-icon w-6 h-6 text-crisp" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-base font-medium text-crisp">TikTok</h3>
+<p class="text-xs text-zincMuted">@ruobykred</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-zincMuted rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+ X (Twitter) 
+<a class="platform-card glass-card rounded-2xl p-5 flex items-center justify-between gap-4 sm:col-span-2 lg:col-span-3" href="https://x.com/ruobykred" rel="noopener noreferrer" style="--accent-color:#ffffff; --accent-border:rgba(255,255,255,0.45); --accent-glow:rgba(255,255,255,0.22);" target="_blank">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="platform-icon w-5 h-5 text-crisp" fill="currentColor" viewbox="0 0 24 24">
+<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+</svg>
+</div>
+<div>
+<h3 class="text-base font-medium text-crisp">X (Twitter)</h3>
+<p class="text-xs text-zincMuted">@ruobykred</p>
+</div>
+</div>
+<svg class="w-4 h-4 text-zincMuted rtl:rotate-180 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M7 17L17 7M7 7h10v10" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</a>
+</div>
+</div>
+</section>
+</main>
+ =========================================================
+       6. MINIMAL FOOTER
+       ========================================================= 
+<footer class="relative z-10 border-t border-white/[0.08] bg-obsidian/90 py-10 px-5 sm:px-8">
+<div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+<p class="text-xs text-zincMuted text-center sm:text-start" data-i18n="footer_copy">
+        © 2026 ruoby (ruobykred). All rights reserved.
+      </p>
+ Quick Platform Icon Row 
+<div class="flex items-center gap-5 text-zincMuted">
+<a aria-label="Spotify" class="hover:text-crisp transition-colors" href="https://open.spotify.com/artist/41yZAPbwQtbfNoEpjSfpL4" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"></path></svg>
+</a>
+<a aria-label="Apple Music" class="hover:text-crisp transition-colors" href="https://music.apple.com/us/artist/ruoby/6827590862" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M23.994 6.124a9.23 9.23 0 0 0-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 0 0-1.877-.726 10.496 10.496 0 0 0-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.401-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03c.525 0 1.048-.034 1.57-.1.823-.106 1.597-.35 2.296-.81a5.046 5.046 0 0 0 1.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.042-1.785-.56-1.97-1.462-.155-.76.197-1.564.918-1.922.368-.182.76-.268 1.158-.348.273-.055.548-.103.817-.174.34-.09.524-.316.53-.668.006-.355.002-.71.002-1.065V9.13c0-.327-.116-.443-.44-.38-.252.049-.5.11-.75.164l-4.43.955c-.06.013-.12.025-.18.04-.25.063-.35.197-.35.46v7.152c0 .415-.056.824-.238 1.203-.293.608-.774.985-1.425 1.16-.36.096-.728.148-1.1.163-.952.037-1.784-.568-1.964-1.472-.154-.77.204-1.576.932-1.933.368-.18.76-.263 1.156-.343.274-.056.55-.103.82-.175.34-.09.52-.318.526-.67.005-.214.002-.428.002-.642V8.242c0-.13.005-.26.02-.39.048-.402.27-.656.663-.75.235-.057.472-.106.708-.157l5.32-1.148c.26-.056.52-.114.782-.16.41-.07.723.163.758.575.012.14.015.28.015.42v3.482z"></path></svg>
+</a>
+<a aria-label="SoundCloud" class="hover:text-crisp transition-colors" href="https://on.soundcloud.com/EvSSQD9YMDAZFD4zjU" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M1.175 12.225c-.051 0-.094.046-.101.1l-.233 2.154.233 2.105c.007.058.05.098.101.098.05 0 .09-.04.099-.098l.255-2.105-.27-2.154c-.009-.06-.052-.1-.084-.1zm20.89 2.475c-.45 0-.87.12-1.245.33-.255-2.895-2.67-5.16-5.625-5.16-.72 0-1.41.135-2.04.39-.24.09-.3.21-.3.42v9.45c0 .21.165.39.375.405h8.835c1.56 0 2.835-1.275 2.835-2.835 0-1.56-1.275-3-2.835-3z"></path></svg>
+</a>
+<a aria-label="YouTube" class="hover:text-crisp transition-colors" href="https://www.youtube.com/@Ruobykred" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+</a>
+<a aria-label="Instagram" class="hover:text-crisp transition-colors" href="https://www.instagram.com/ruobykred" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+</a>
+<a aria-label="TikTok" class="hover:text-crisp transition-colors" href="https://www.tiktok.com/@ruobykred" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"></path></svg>
+</a>
+<a aria-label="X" class="hover:text-crisp transition-colors" href="https://x.com/ruobykred" rel="noopener noreferrer" target="_blank">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+</a>
+</div>
+</div>
+</footer>
+ =========================================================
+       LIGHTBOX MODAL
+       ========================================================= 
+<div aria-label="Image preview" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/95 backdrop-blur-xl p-4 sm:p-8" id="lightbox" role="dialog">
+<button aria-label="Close preview" class="absolute top-5 end-5 p-2.5 rounded-full border border-white/15 bg-white/[0.06] text-crisp hover:bg-white/[0.15] transition-colors" id="lightboxClose" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div class="max-w-4xl w-full flex flex-col items-center gap-4">
+<img alt="Selected gallery image" class="max-h-[80vh] w-auto rounded-xl border border-white/10 shadow-2xl object-contain" id="lightboxImg" src=""/>
+<p class="text-xs uppercase tracking-[0.2em] text-zincMuted" id="lightboxCaption"></p>
+</div>
+</div>
+ =========================================================
+       LOCAL PHOTO PICKER MODAL (Client-side Instant Preview)
+       ========================================================= 
+<div aria-label="Preview local photos" aria-modal="true" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-obsidian/90 backdrop-blur-xl p-4" id="photoPickerModal" role="dialog">
+<div class="glass-card max-w-lg w-full rounded-2xl p-6 sm:p-8 space-y-5 relative">
+<button aria-label="Close photo picker" class="absolute top-4 end-4 p-2 rounded-full border border-white/10 text-zincMuted hover:text-crisp" id="closePhotoPickerBtn" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<div>
+<h3 class="font-display text-xl font-semibold text-crisp" data-i18n="picker_title">Preview Local Photos</h3>
+<p class="mt-1.5 text-xs text-zincMuted leading-relaxed" data-i18n="picker_desc">
+          Select your 4 photo files directly from your device to preview them immediately inside the page.
+        </p>
+</div>
+<div class="space-y-3 text-xs">
+<label class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 cursor-pointer hover:bg-white/[0.06]">
+<span class="text-crisp">1. Hero — <span class="text-zincMuted">Main portrait</span></span>
+<input accept="image/*" class="hidden local-file-input" data-target-slot="IMG_5493.jpeg" type="file"/>
+<span class="px-3 py-1 rounded-full bg-white/10 text-crisp" data-i18n="picker_choose">Choose</span>
+</label>
+<label class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 cursor-pointer hover:bg-white/[0.06]">
+<span class="text-crisp">2. About — <span class="text-zincMuted">Side profile</span></span>
+<input accept="image/*" class="hidden local-file-input" data-target-slot="IMG_4373(2).jpeg" type="file"/>
+<span class="px-3 py-1 rounded-full bg-white/10 text-crisp" data-i18n="picker_choose">Choose</span>
+</label>
+<label class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 cursor-pointer hover:bg-white/[0.06]">
+<span class="text-crisp">3. Gallery 1 — <span class="text-zincMuted">Seated portrait</span></span>
+<input accept="image/*" class="hidden local-file-input" data-target-slot="IMG_0042(1).jpeg" type="file"/>
+<span class="px-3 py-1 rounded-full bg-white/10 text-crisp" data-i18n="picker_choose">Choose</span>
+</label>
+<label class="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 cursor-pointer hover:bg-white/[0.06]">
+<span class="text-crisp">4. Gallery 2 — <span class="text-zincMuted">Tattoo portrait</span></span>
+<input accept="image/*" class="hidden local-file-input" data-target-slot="IMG_5720(1).jpeg" type="file"/>
+<span class="px-3 py-1 rounded-full bg-white/10 text-crisp" data-i18n="picker_choose">Choose</span>
+</label>
+</div>
+</div>
+</div>
+ =========================================================
+       JAVASCRIPT: Bilingual EN/FA Toggle, Scroll Reveal, Lightbox
+       ========================================================= 
+<script>
+    (function () {
+      const translations = {
+        en: {
+          nav_home: 'Home',
+          nav_about: 'About',
+          nav_gallery: 'Gallery',
+          nav_platforms: 'Platforms',
+          hero_badge: 'Official Artist Site',
+          hero_genres: 'R&B • Shoegaze • Rap',
+          cta_listen: 'Listen Now',
+          cta_about: 'About',
+          about_eyebrow: 'About the Artist',
+          about_title: 'Raw emotion, hazy sound.',
+          about_bio: 'ruoby (also known as ruobykred), born Meysam, is an Iranian artist, singer, songwriter, and producer who creates music in the genres of R&B, shoegaze, and rap. Proudly from Iran, he blends raw, emotional lyrics with hazy, modern sounds to express his unique style and leave a lasting impact on his listeners.',
+          meta_origin_label: 'Origin',
+          meta_origin_val: 'Iran',
+          meta_roles_label: 'Roles',
+          meta_roles_val: 'Singer · Songwriter · Producer',
+          meta_genres_label: 'Genres',
+          meta_genres_val: 'R&B · Shoegaze · Rap',
+          gallery_eyebrow: 'Visuals',
+          gallery_title: 'Selected Portraits',
+          gallery_hint: 'Click any frame to inspect in full resolution.',
+          btn_upload_local: 'Upload / Preview Local Photos',
+          picker_title: 'Preview Local Photos',
+          picker_desc: 'Select your 4 photo files directly from your device to preview them immediately inside the page.',
+          picker_choose: 'Choose',
+          platforms_eyebrow: 'Listen & Follow',
+          platforms_title: 'Official Platforms',
+          platforms_sub: 'Stream ruoby’s music and connect directly across every official channel.',
+          plat_spotify: 'Stream Artist Profile',
+          plat_apple: 'Listen on Apple Music',
+          plat_soundcloud: 'Demos & Releases',
+          footer_copy: '© 2026 ruoby (ruobykred). All rights reserved.',
+        },
+        fa: {
+          nav_home: 'خانه',
+          nav_about: 'درباره من',
+          nav_gallery: 'گالری',
+          nav_platforms: 'پلتفرم‌ها',
+          hero_badge: 'وب‌سایت رسمی هنرمند',
+          hero_genres: 'R&B • شوگیز • رپ',
+          cta_listen: 'الان گوش کن',
+          cta_about: 'درباره من',
+          about_eyebrow: 'درباره هنرمند',
+          about_title: 'احساس خام، فضای مهآلود.',
+          about_bio: 'ruoby (معروف به ruobykred)، با نام اصلی میثم، هنرمند، خواننده، ترانه‌سرا و تهیه‌کننده ایرانی است که در سبک‌های R&B، شوگیز (Shoegaze) و رپ فعالیت می‌کند. او با ترکیب ترانه‌های خام و احساسی با فضاهای صوتی مهآلود و مدرن، سبک منحصربه‌فرد خودش را می‌سازد تا تاثیری ماندگار بر شنوندگانش بگذارد.',
+          meta_origin_label: 'اصالت',
+          meta_origin_val: 'ایران',
+          meta_roles_label: 'فعالیت‌ها',
+          meta_roles_val: 'خواننده · ترانه‌سرا · تهیه‌کننده',
+          meta_genres_label: 'سبک‌ها',
+          meta_genres_val: 'R&B · شوگیز · رپ',
+          gallery_eyebrow: 'تصاویر',
+          gallery_title: 'پرتره‌های منتخب',
+          gallery_hint: 'برای مشاهده تصویر در ابعاد کامل روی هر قاب کلیک کنید.',
+          btn_upload_local: 'انتخاب و پیش‌نمایش عکس‌های خودتان',
+          picker_title: 'پیش‌نمایش عکس‌های محلی',
+          picker_desc: '۴ عکس خودتان را مستقیماً از دستگاه انتخاب کنید تا بلافاصله داخل سایت نمایش داده شوند.',
+          picker_choose: 'انتخاب',
+          platforms_eyebrow: 'شنیدن و دنبال کردن',
+          platforms_title: 'پلتفرم‌های رسمی',
+          platforms_sub: 'آثار ruoby را در تمام پلتفرم‌ها و شبکه‌های اجتماعی رسمی بشنوید و دنبال کنید.',
+          plat_spotify: 'پخش در اسپاتیفای',
+          plat_apple: 'شنیدن در اپل موزیک',
+          plat_soundcloud: 'دموها و ریلیزها',
+          footer_copy: '© ۲۰۲۶ ruoby (ruobykred). تمامی حقوق محفوظ است.',
+        },
+      };
+
+      let currentLang = 'en';
+      const htmlEl = document.documentElement;
+      const langToggle = document.getElementById('langToggle');
+      const langEnLabel = document.getElementById('langEnLabel');
+      const langFaLabel = document.getElementById('langFaLabel');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        htmlEl.lang = lang;
+        htmlEl.dir = lang === 'fa' ? 'rtl' : 'ltr';
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (translations[lang] && translations[lang][key]) {
+            el.textContent = translations[lang][key];
+          }
+        });
+
+        if (lang === 'en') {
+          langEnLabel.className = 'text-crisp font-semibold';
+          langFaLabel.className = 'text-zincMuted';
+        } else {
+          langEnLabel.className = 'text-zincMuted';
+          langFaLabel.className = 'text-crisp font-semibold';
+        }
+      }
+
+      langToggle.addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'fa' : 'en');
+      });
+
+      // Mobile menu toggle
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      // IntersectionObserver reveal animations
+      const revealItems = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealItems.forEach((el) => observer.observe(el));
+      } else {
+        revealItems.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Gallery Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      document.querySelectorAll('.gallery-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const imgInside = btn.querySelector('img');
+          lightboxImg.src = imgInside ? imgInside.currentSrc || imgInside.src : btn.dataset.src;
+          lightboxCaption.textContent = btn.dataset.caption || '';
+          lightbox.classList.add('open');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+
+      // Local Photo Picker Modal logic
+      const photoPickerModal = document.getElementById('photoPickerModal');
+      const openPhotoPickerBtn = document.getElementById('openPhotoPickerBtn');
+      const closePhotoPickerBtn = document.getElementById('closePhotoPickerBtn');
+
+      openPhotoPickerBtn.addEventListener('click', () => {
+        photoPickerModal.classList.remove('hidden');
+      });
+      closePhotoPickerBtn.addEventListener('click', () => {
+        photoPickerModal.classList.add('hidden');
+      });
+      photoPickerModal.addEventListener('click', (e) => {
+        if (e.target === photoPickerModal) photoPickerModal.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.local-file-input').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const slot = input.getAttribute('data-target-slot');
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const dataUrl = ev.target.result;
+            document.querySelectorAll(`img[data-photo-slot="${slot}"]`).forEach((img) => {
+              img.src = dataUrl;
+            });
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
